@@ -252,17 +252,99 @@ button:focus-visible,.links a:focus-visible,.floating-socials a:focus-visible,.p
 @media(max-width:900px){.insight-grid{grid-template-columns:1fr 1fr}.links.is-open{display:flex;position:absolute;top:62px;left:3vw;right:3vw;flex-wrap:wrap;justify-content:center;background:rgba(8,11,18,.97);padding:12px;backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:14px}}
 @media(max-width:560px){.insight-grid{grid-template-columns:1fr}.insight-card{min-height:0}.insight-card h3{margin-top:24px}.contact-form input,.contact-form select,.contact-form textarea{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Public Leadership Dossier */
+.public-office{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,21,38,.78),rgba(7,10,17,.3));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.public-office:before{content:"";position:absolute;width:520px;height:520px;right:-260px;top:80px;border-radius:50%;background:radial-gradient(circle,rgba(129,150,255,.10),transparent 68%);pointer-events:none}
+.dossier-intro{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:end;margin-bottom:42px}
+.dossier-kicker{display:inline-flex;align-items:center;gap:10px;color:#aeb9cd}
+.dossier-intro .display{margin-top:24px}
+.dossier-intro>.body-copy{max-width:540px;margin:0 0 8px}
+.dossier-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+.dossier-card{position:relative;overflow:hidden;padding:clamp(24px,3.5vw,42px);border:1px solid rgba(180,199,255,.15);border-radius:22px;background:linear-gradient(145deg,rgba(20,30,49,.94),rgba(10,15,26,.94));box-shadow:0 20px 65px rgba(0,0,0,.18)}
+.dossier-primary{border-color:rgba(255,193,123,.28);background:linear-gradient(145deg,rgba(45,37,31,.45),rgba(13,19,31,.96))}
+.dossier-card-top{display:flex;justify-content:space-between;align-items:center;color:#a7b4ca}
+.dossier-mark{font:11px "DM Mono";color:rgba(255,255,255,.32)}
+.dossier-status{display:inline-flex;margin-top:32px;padding:8px 11px;border:1px solid rgba(255,193,123,.3);border-radius:999px;color:var(--orange);font:9px "DM Mono";letter-spacing:.1em}
+.dossier-status-blue{border-color:rgba(115,239,255,.25);color:var(--cyan)}
+.dossier-card h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.065em;line-height:1.05;margin:18px 0 7px}
+.dossier-place{margin:0 0 18px!important;color:#d3dbea!important;font-size:13px!important}
+.dossier-card>p:not(.dossier-place){color:var(--muted);font-size:13px;line-height:1.85;max-width:58ch}
+.dossier-tenure{display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.dossier-tenure>strong{font-size:54px;line-height:.9;letter-spacing:-.09em;color:var(--orange)}
+.dossier-tenure b,.dossier-tenure small{display:block}
+.dossier-tenure b{font-size:13px}
+.dossier-tenure small{margin-top:5px;color:var(--muted);font:9px "DM Mono";letter-spacing:.04em}
+.dossier-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+.dossier-tags span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:#aeb9cd;font:9px "DM Mono"}
+.dossier-lower{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:58px}
+.dossier-timeline,.dossier-priorities{min-width:0}
+.dossier-milestone{display:grid;grid-template-columns:72px 1fr;gap:18px;margin-top:27px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.dossier-year{font:12px "DM Mono";color:var(--orange);padding-top:3px}
+.dossier-milestone h4{font-size:17px;margin:0 0 7px}
+.dossier-milestone p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.dossier-priorities h3{font-size:25px;letter-spacing:-.06em;margin:22px 0 16px}
+.dossier-priorities ul{list-style:none;padding:0;margin:0}
+.dossier-priorities li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--line);color:#c1cada;font-size:12px;line-height:1.6}
+.dossier-priorities li:before{content:"";position:absolute;left:0;top:18px;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(115,239,255,.35)}
+.dossier-note{font-size:10px;line-height:1.7;color:#7f8ba0;margin-top:14px}
+.dossier-statement{margin-top:62px;padding:30px clamp(22px,4vw,48px);border:1px solid rgba(255,193,123,.2);border-radius:20px;background:linear-gradient(110deg,rgba(255,193,123,.055),rgba(255,255,255,.015))}
+.dossier-statement blockquote{max-width:900px;margin:18px 0;font-size:clamp(22px,3.3vw,39px);line-height:1.3;letter-spacing:-.045em;color:#f0f3fa}
+.dossier-attribution{font:10px "DM Mono";color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.dossier-intro,.dossier-grid,.dossier-lower{grid-template-columns:1fr;gap:22px}.dossier-intro{gap:15px}.dossier-lower{margin-top:40px}.dossier-statement{margin-top:42px}.dossier-card{padding:25px}}
+@media(prefers-reduced-motion:reduce){.public-office *{scroll-behavior:auto!important}}
+
 </style>
 <link rel="stylesheet" href="what-i-bring.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vincent Odhiambo","url":"https://portfolio-sage-ten-22.vercel.app/","image":"https://portfolio-sage-ten-22.vercel.app/Vin.jpg","email":"mailto:architectvince7@gmail.com","sameAs":["https://github.com/vince551","https://www.instagram.com/vincey.dev/","https://www.linkedin.com/in/vince-odhiambo-4a123b400/"],"jobTitle":"Student, Youth Advocate and Creative Developer","knowsAbout":["Children's rights","Youth participation","Web development","Digital product design","Architecture"]}</script></head>
 <body>
 <div class="progress" id="progress"></div><div class="bg-grid"></div><div class="glow"></div>
-<a class="skip-link" href="#top">Skip to content</a><header id="header"><nav aria-label="Main navigation"><a class="brand" href="#top">VINCE<span>.</span></a><div class="links"><a href="#about">About</a><a href="#journey">Leadership</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#voices">Advocacy</a><a href="#speaking">Speaking</a><a href="#insights">Insights</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">LET'S BUILD ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></nav></header>
+<a class="skip-link" href="#top">Skip to content</a><header id="header"><nav aria-label="Main navigation"><a class="brand" href="#top">VINCE<span>.</span></a><div class="links"><a href="#about">About</a><a href="#journey">Leadership</a><a href="#public-office">Public Office</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#voices">Advocacy</a><a href="#speaking">Speaking</a><a href="#insights">Insights</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">LET'S BUILD ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></nav></header>
 <div class="floating-socials" aria-label="Social links"><a href="https://github.com/vince551" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.58A12 12 0 0 0 12 .5Z"/></svg></a><a href="https://www.linkedin.com/in/vince-odhiambo-4a123b400/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.61 0 4.28 2.38 4.28 5.47v6.28ZM5.34 7.41a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0-4.14ZM3.56 20.45h3.56V8.98H3.56v11.47ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 .77 24 1.72v20.56C24 .77 23.2 0 22.22 0Z"/></svg></a><a href="https://www.instagram.com/vincey.dev/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></a><a href="https://wa.me/254718896349" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.84 11.84 0 0 0 12.09 0C5.54 0 .2 5.34.2 11.89c0 2.1.55 4.15 1.6 5.96L.1 23.9l6.2-1.63a11.86 11.86 0 0 0 5.78 1.47h.01c6.55 0 11.88-5.34 11.88-11.89 0-3.17-1.23-6.15-3.45-8.37ZM12.09 21.7h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.68.97.98-3.59-.23-.37a9.86 9.86 0 0 1-1.51-5.24C2.27 6.46 6.68 2.05 12.1 2.05a9.8 9.8 0 0 1 6.97 2.89 9.8 9.8 0 0 1 2.89 6.98c0 5.43-4.42 9.84-9.87 9.84Zm5.4-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.65-.07-.3.15-.46 1.26-1.46 2.4-.89.79-1.77 1.49-2.07 1.66-.3.17-.46.02-.61-.13-.14-.14-.35-.3-.52-.45-.17-.15-.3-.2-.5-.3-.2-.1-.37-.05-.52.03-.15.08-1.62.67-2.22.92-.58.24-.5.49-.51.67v.57c0 .2.07.52.37.8.3.27 1.02 1.04 2.49 1.04s2.89-1.07 3.09-1.22c.2-.15 3.2-2.1 4.49-5.09.31-.71.5-1.26.64-1.69.23-.71.2-1.35.12-1.86-.08-.57-.72-1.76-1.42-2.01-.7-.25-1.3-.25-1.42-.17-.13.07-.2.27-.35.57Z"/></svg></a><a class="os-launcher" href="vince-os.html" aria-label="Open Vince OS" title="Open Vince OS">&gt;_</a></div>
 <main id="top" tabindex="-1">
 <section class="hero"><div class="wrap hero-layout"><div><div class="eyebrow mono"><span class="pulse"></span> VINCENT ODHIAMBO · KENYA</div><h1>Building the<br><span class="outline">future</span> with<br><span class="gradient">purpose.</span></h1><p class="hero-desc">Student. Web developer. Aspiring architect. Children's rights advocate.<br><strong>I build digital experiences while preparing to design physical spaces that matter.</strong></p><div class="hero-actions"><a class="btn primary" href="#work">EXPLORE MY WORK ↗</a><a class="btn" href="cv.html" target="_blank">VIEW CV ↗</a></div><div class="hero-note"><div><b>6th</b><small>Year in children's leadership</small></div><div><b>JOBO</b><small>Student</small></div><div><b>∞</b><small>Ideas to build</small></div></div></div><aside class="identity-card"><div class="portrait"><img src="Vin.jpg" alt="Vincent Odhiambo"><div class="portrait-label mono">DIGITAL × ARCHITECTURE</div></div><div class="identity-meta"><h3>Vincent Odhiambo</h3><p>Student · aspiring architect · web developer · youth leader</p></div></aside></div></section>
 <section id="about"><div class="wrap"><div class="section-head mono"><span>01 / ABOUT ME</span></div><div class="about-grid"><h2 class="display">Different paths.<br><span>One direction.</span></h2><div class="body-copy"><p>I'm Vincent Odhiambo, a student with a growing passion for architecture, technology and creating things from scratch.</p><p>Web development became one of my strongest creative tools. I enjoy turning ideas into responsive websites, digital products and interactive experiences — while continuing to develop the design mindset I will carry into architecture.</p><p>Beyond technology, leadership and advocacy have shaped how I see problems. I believe good design should not only look impressive; it should serve people.</p><div class="quote"><strong>MY APPROACH</strong>Learn deeply. Build boldly. Lead responsibly. Leave every project better than I found it.</div></div></div></div></section>
 <section><div class="wrap"><div class="section-head mono"><span>02 / WHAT I BRING</span></div><div class="cards"><article class="card"><span class="number mono">01</span><div class="symbol">⌘</div><h3>Web Development</h3><p>Responsive interfaces, interactive websites and practical digital products built with modern web technologies.</p></article><article class="card"><span class="number mono">02</span><div class="symbol">⌗</div><h3>Design Thinking</h3><p>Breaking complex ideas into clear structures, useful flows and experiences people can actually understand.</p></article><article class="card"><span class="number mono">03</span><div class="symbol">⌂</div><h3>Architecture</h3><p>Developing toward architecture through drawing, spatial thinking, technical design and digital visualization.</p></article><article class="card"><span class="number mono">04</span><div class="symbol">✦</div><h3>Leadership</h3><p>Public speaking, advocacy, collaboration and using a leadership platform to amplify children's voices.</p></article></div></div></section>
 <section id="journey"><div class="wrap"><div class="section-head mono"><span>03 / MY JOURNEY</span></div><div class="timeline"><div class="timeline-list"><article class="event"><span class="year mono">CHILDREN'S LEADERSHIP</span><h3>Children's Assembly Officer — Lang'ata Sub-County, Nairobi</h3><p>Supporting children's participation, representation and advocacy at the sub-county level.</p></article><article class="event"><span class="year mono">NATIONAL REPRESENTATION</span><h3>Delegate — Kenya National Children's Assembly</h3><p>Representing children's voices in a national children's platform and contributing to dialogue on issues affecting young people.</p></article><article class="event"><span class="year mono">ADVOCACY</span><h3>Children's Rights Advocate</h3><p>Using technology, communication and leadership to amplify issues affecting young people.</p></article><article class="event"><span class="year mono">TECHNOLOGY</span><h3>Web Development</h3><p>Learning by building real projects — from social-impact platforms to management systems and interactive websites.</p></article><article class="event"><span class="year mono">NOW</span><h3>Student & Builder</h3><p>Growing academically while preparing for the next stage: architecture, advanced technology and bigger projects.</p></article></div><aside class="leadership-card"><div class="award">🏆</div><span class="mono">RECOGNITION / LEADERSHIP</span><h3>Youngest Children's Rights Advocate in Kenya</h3><p>A major part of my story is using my voice beyond myself. Leadership has taught me communication, responsibility, teamwork and the importance of creating space for young people to be heard.</p><span class="badge">LEADERSHIP · ADVOCACY · IMPACT</span></aside></div></div></section>
+
+<section id="public-office" class="public-office"><div class="wrap">
+  <div class="section-head mono"><span>04 / PUBLIC LEADERSHIP DOSSIER</span></div>
+  <div class="dossier-intro">
+    <div><span class="mono dossier-kicker"><span class="pulse"></span> ELECTED CHILDREN'S REPRESENTATION</span><h2 class="display">A mandate to<br><span>represent.</span></h2></div>
+    <p class="body-copy">Public leadership is more than a title. It is a continuing responsibility to listen, represent constituents and make space for children's perspectives in the decisions that affect them.</p>
+  </div>
+  <div class="dossier-grid">
+    <article class="dossier-card dossier-primary">
+      <div class="dossier-card-top"><span class="mono">SUB-COUNTY OFFICE</span><span class="dossier-mark">01</span></div>
+      <span class="dossier-status">ELECTED · 2020</span>
+      <h3>Children's Assembly Officer</h3>
+      <p class="dossier-place">Lang'ata Sub-County, Nairobi</p>
+      <p>Elected to serve in a children's assembly leadership position. The role centres on representation, listening to children's concerns and supporting meaningful participation at the sub-county level.</p>
+      <div class="dossier-tenure"><strong>06</strong><span><b>Sixth year in office</b><small>2026 · As stated by Vincent</small></span></div>
+    </article>
+    <article class="dossier-card">
+      <div class="dossier-card-top"><span class="mono">NATIONAL PLATFORM</span><span class="dossier-mark">02</span></div>
+      <span class="dossier-status dossier-status-blue">NATIONAL REPRESENTATION</span>
+      <h3>Delegate</h3>
+      <p class="dossier-place">Kenya National Children's Assembly</p>
+      <p>Participating as a delegate in a national platform for children's representation and dialogue on matters affecting children and young people.</p>
+      <div class="dossier-tags"><span>Representation</span><span>Dialogue</span><span>Children's rights</span></div>
+    </article>
+  </div>
+  <div class="dossier-lower">
+    <div class="dossier-timeline">
+      <span class="mono">SERVICE TIMELINE</span>
+      <article class="dossier-milestone"><span class="dossier-year">2020</span><div><h4>Elected to sub-county office</h4><p>Commenced service as Children's Assembly Officer for Lang'ata Sub-County, Nairobi.</p></div></article>
+      <article class="dossier-milestone"><span class="dossier-year">2026</span><div><h4>Sixth year in office</h4><p>Continuing the elected leadership role, with a focus on children's representation and participation.</p></div></article>
+    </div>
+    <div class="dossier-priorities">
+      <span class="mono">AREAS OF PUBLIC INTEREST</span>
+      <h3>What the work is about.</h3>
+      <ul><li>Meaningful participation in decisions affecting children</li><li>Access to quality education and learning opportunities</li><li>Child rights, protection and safeguarding</li><li>Inclusive civic dialogue and youth leadership</li><li>Digital tools that make participation more accessible</li></ul>
+      <p class="dossier-note">These are stated areas of interest, not a claim that each has been delivered as a formal policy or programme.</p>
+    </div>
+  </div>
+  <div class="dossier-statement"><span class="mono">LEADERSHIP PRINCIPLE</span><blockquote>“Representation must be measured not by the prominence of a position, but by the care with which it carries the voices entrusted to it.”</blockquote><span class="dossier-attribution">— Vincent Odhiambo</span></div>
+</div></section>
 <section id="work"><div class="wrap"><div class="section-head mono"><span>04 / SELECTED WORK</span></div><div class="projects portfolio-projects">
 <article class="project"><div class="project-image"><img src="rad.jpg" alt="Radsafe Africa website preview" loading="lazy"></div><div class="project-body"><span class="mono">SAFETY / DIGITAL</span><h3>Radsafe Africa</h3><p>A digital project for Radsafe Africa, presented through a dedicated website preview.</p><div class="chips"><span>Web Design</span><span>Development</span></div></div></article>
 <article class="project"><div class="project-image"><img src="yb.jpg" alt="By Yusuf Furniture website preview" loading="lazy"></div><div class="project-body"><span class="mono">FURNITURE / COMMERCE</span><h3>By Yusuf Furniture</h3><p>A furniture brand project focused on showcasing products and the brand online.</p><div class="chips"><span>Brand Website</span><span>Web Design</span></div></div></article>
