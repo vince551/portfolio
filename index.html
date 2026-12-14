@@ -310,6 +310,22 @@ button:focus-visible,.links a:focus-visible,.floating-socials a:focus-visible,.p
 .service-detail p{font-size:12px;line-height:1.8;color:var(--muted);margin:0;max-width:60ch}
 @media(max-width:480px){.service-rail{gap:5px}.service-point-year{font-size:11px}.service-detail{padding:18px;min-height:180px}}
 
+
+/* Leadership impact framework */
+.leadership-impact{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:34px;align-items:start;margin:54px 0 38px;padding:32px;border:1px solid rgba(255,193,123,.16);border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.impact-heading>.mono{font:9px "DM Mono";letter-spacing:.13em;color:var(--orange)}
+.impact-heading h3{font-size:clamp(27px,4vw,42px);line-height:1.05;letter-spacing:-.055em;margin:17px 0}
+.impact-heading h3 em{font-style:normal;color:var(--orange)}
+.impact-heading p,.impact-item p{font-size:12px;line-height:1.8;color:var(--muted)}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.impact-item{padding:19px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(4,10,20,.22)}
+.impact-index{font:9px "DM Mono";letter-spacing:.1em;color:var(--cyan)}
+.impact-item h4{font-size:16px;margin:13px 0 7px;letter-spacing:-.025em}
+.impact-item p{margin:0}
+.impact-disclaimer{grid-column:1/-1;margin:0;font-size:10px;line-height:1.7;color:var(--muted);opacity:.85}
+@media(max-width:700px){.leadership-impact{grid-template-columns:1fr;gap:22px;padding:22px}.impact-grid{gap:9px}}
+@media(max-width:420px){.impact-grid{grid-template-columns:1fr}}
+
 </style>
 <link rel="stylesheet" href="what-i-bring.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vincent Odhiambo","url":"https://portfolio-sage-ten-22.vercel.app/","image":"https://portfolio-sage-ten-22.vercel.app/Vin.jpg","email":"mailto:architectvince7@gmail.com","sameAs":["https://github.com/vince551","https://www.instagram.com/vincey.dev/","https://www.linkedin.com/in/vince-odhiambo-4a123b400/"],"jobTitle":"Student, Youth Advocate and Creative Developer","knowsAbout":["Children's rights","Youth participation","Web development","Digital product design","Architecture"]}</script></head>
 <body>
@@ -367,6 +383,16 @@ button:focus-visible,.links a:focus-visible,.floating-socials a:focus-visible,.p
       <ul><li>Meaningful participation in decisions affecting children</li><li>Access to quality education and learning opportunities</li><li>Child rights, protection and safeguarding</li><li>Inclusive civic dialogue and youth leadership</li><li>Digital tools that make participation more accessible</li></ul>
       <p class="dossier-note">These are stated areas of interest, not a claim that each has been delivered as a formal policy or programme.</p>
     </div>
+  </div>
+  <div class="leadership-impact" id="leadership-impact">
+    <div class="impact-heading"><span class="mono">LEADERSHIP IMPACT FRAMEWORK</span><h3>Turning representation<br><em>into responsibility.</em></h3><p>This is the standard Vincent believes children's representation should meet. It sets out the priorities of the office without presenting undocumented activities as completed achievements.</p></div>
+    <div class="impact-grid">
+      <article class="impact-item"><span class="impact-index">01 / LISTEN</span><h4>Hear children's voices</h4><p>Create space for children to express concerns, experiences and ideas without being dismissed.</p></article>
+      <article class="impact-item"><span class="impact-index">02 / REPRESENT</span><h4>Carry concerns forward</h4><p>Bring children's perspectives into the appropriate conversations and representative forums.</p></article>
+      <article class="impact-item"><span class="impact-index">03 / PARTICIPATE</span><h4>Strengthen inclusion</h4><p>Support meaningful participation so that different backgrounds and experiences are considered.</p></article>
+      <article class="impact-item"><span class="impact-index">04 / ACCOUNT</span><h4>Value transparency</h4><p>Keep leadership grounded in responsibility, clear communication and a record of verifiable work.</p></article>
+    </div>
+    <p class="impact-disclaimer">A statement of leadership priorities — not a claim that each item represents a completed programme or measured outcome.</p>
   </div>
   <div class="dossier-statement"><span class="mono">LEADERSHIP PRINCIPLE</span><blockquote>“Representation must be measured not by the prominence of a position, but by the care with which it carries the voices entrusted to it.”</blockquote><span class="dossier-attribution">— Vincent Odhiambo</span></div>
 </div></section>
