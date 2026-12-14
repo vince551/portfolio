@@ -294,6 +294,22 @@ button:focus-visible,.links a:focus-visible,.floating-socials a:focus-visible,.p
 @media(max-width:760px){.dossier-intro,.dossier-grid,.dossier-lower{grid-template-columns:1fr;gap:22px}.dossier-intro{gap:15px}.dossier-lower{margin-top:40px}.dossier-statement{margin-top:42px}.dossier-card{padding:25px}}
 @media(prefers-reduced-motion:reduce){.public-office *{scroll-behavior:auto!important}}
 
+
+/* Interactive six-year service timeline */
+.service-rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 24px}
+.service-rail:before{content:"";position:absolute;left:12%;right:12%;top:10px;height:1px;background:linear-gradient(90deg,var(--orange),rgba(115,239,255,.55));opacity:.55}
+.service-point{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:0 8px 12px 0;border:0;background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:inherit}
+.service-dot{width:20px;height:20px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:#111827;box-shadow:0 0 0 5px rgba(255,255,255,.025);transition:.2s}
+.service-point.is-active .service-dot{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 5px rgba(255,180,84,.12),0 0 20px rgba(255,180,84,.25)}
+.service-point-year{font:13px "DM Mono";color:#dce4f2}
+.service-point small{font-size:10px;color:var(--muted)}
+.service-point:focus-visible{outline:2px solid var(--cyan);outline-offset:5px;border-radius:5px}
+.service-detail{min-height:164px;padding:22px 23px;border:1px solid rgba(255,193,123,.18);border-radius:16px;background:rgba(255,255,255,.025)}
+.service-detail>span{font:9px "DM Mono";letter-spacing:.12em;color:var(--orange)}
+.service-detail h3{font-size:23px;letter-spacing:-.05em;margin:13px 0 8px}
+.service-detail p{font-size:12px;line-height:1.8;color:var(--muted);margin:0;max-width:60ch}
+@media(max-width:480px){.service-rail{gap:5px}.service-point-year{font-size:11px}.service-detail{padding:18px;min-height:180px}}
+
 </style>
 <link rel="stylesheet" href="what-i-bring.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vincent Odhiambo","url":"https://portfolio-sage-ten-22.vercel.app/","image":"https://portfolio-sage-ten-22.vercel.app/Vin.jpg","email":"mailto:architectvince7@gmail.com","sameAs":["https://github.com/vince551","https://www.instagram.com/vincey.dev/","https://www.linkedin.com/in/vince-odhiambo-4a123b400/"],"jobTitle":"Student, Youth Advocate and Creative Developer","knowsAbout":["Children's rights","Youth participation","Web development","Digital product design","Architecture"]}</script></head>
 <body>
@@ -332,9 +348,18 @@ button:focus-visible,.links a:focus-visible,.floating-socials a:focus-visible,.p
   </div>
   <div class="dossier-lower">
     <div class="dossier-timeline">
-      <span class="mono">SERVICE TIMELINE</span>
-      <article class="dossier-milestone"><span class="dossier-year">2020</span><div><h4>Elected to sub-county office</h4><p>Commenced service as Children's Assembly Officer for Lang'ata Sub-County, Nairobi.</p></div></article>
-      <article class="dossier-milestone"><span class="dossier-year">2026</span><div><h4>Sixth year in office</h4><p>Continuing the elected leadership role, with a focus on children's representation and participation.</p></div></article>
+      <span class="mono">SIX YEARS OF SERVICE · EXPLORE THE TIMELINE</span>
+      <div class="service-rail" role="group" aria-label="Leadership service timeline">
+        <button class="service-point is-active" type="button" data-service="2020" aria-pressed="true"><span class="service-dot"></span><span class="service-point-year">2020</span><small>Elected</small></button>
+        <button class="service-point" type="button" data-service="middle" aria-pressed="false"><span class="service-dot"></span><span class="service-point-year">2021–25</span><small>Service</small></button>
+        <button class="service-point" type="button" data-service="2026" aria-pressed="false"><span class="service-dot"></span><span class="service-point-year">2026</span><small>Year six</small></button>
+      </div>
+      <article class="service-detail" aria-live="polite">
+        <span class="mono" id="service-detail-label">THE BEGINNING · 2020</span>
+        <h3 id="service-detail-title">Elected to serve.</h3>
+        <p id="service-detail-copy">Vincent began his service as Children's Assembly Officer for Lang'ata Sub-County, Nairobi, following election in 2020.</p>
+      </article>
+      <noscript><p class="dossier-note">2020: elected to the sub-county office. 2021–2025: continued period of service. 2026: sixth year in office.</p></noscript>
     </div>
     <div class="dossier-priorities">
       <span class="mono">AREAS OF PUBLIC INTEREST</span>
@@ -528,6 +553,43 @@ try {
 }
 </script>
 <script>
+
+/* Accessible, factual leadership timeline: only verified milestones are shown. */
+(function () {
+  const entries = {
+    "2020": {
+      label: "THE BEGINNING · 2020",
+      title: "Elected to serve.",
+      copy: "Vincent began his service as Children's Assembly Officer for Lang'ata Sub-County, Nairobi, following election in 2020."
+    },
+    "middle": {
+      label: "CONTINUITY · 2021–2025",
+      title: "A continuing commitment.",
+      copy: "This period represents the continuing tenure of the elected office. Specific engagements and achievements can be added as they are documented."
+    },
+    "2026": {
+      label: "SIXTH YEAR · 2026",
+      title: "Six years of elected service.",
+      copy: "2026 marks Vincent's sixth year in the position of Children's Assembly Officer for Lang'ata Sub-County, Nairobi."
+    }
+  };
+  const buttons = document.querySelectorAll(".service-point");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const entry = entries[button.dataset.service];
+      if (!entry) return;
+      buttons.forEach(function (item) {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("service-detail-label").textContent = entry.label;
+      document.getElementById("service-detail-title").textContent = entry.title;
+      document.getElementById("service-detail-copy").textContent = entry.copy;
+    });
+  });
+})();
+
 /* Keyboard shortcut: Shift + V opens Vince OS from the portfolio. */
 document.addEventListener('keydown', function (event) {
   if (event.shiftKey && event.key.toLowerCase() === 'v' && !event.ctrlKey && !event.altKey && !event.metaKey) {
